@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AEON — {{ t.hero_tagline }}</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/favicon.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">AEON</div>
+        <ul class="nav-links">
+            <li><a href="#about">{{ t.nav_about }}</a></li>
+            <li><a href="#tokenomics">{{ t.nav_tokenomics }}</a></li>
+            <li><a href="#roadmap">{{ t.nav_roadmap }}</a></li>
+            <li><a href="#community">{{ t.nav_community }}</a></li>
+            <li><a href="/docs/litepaper.md" target="_blank">{{ t.nav_docs }}</a></li>
+        </ul>
+        <div class="nav-right">
+            <!-- Language Switcher -->
+            <div class="lang-switcher">
+                <a href="/en" class="lang-btn {% if lang == 'en' %}active{% endif %}">EN</a>
+                <a href="/ru" class="lang-btn {% if lang == 'ru' %}active{% endif %}">RU</a>
+                <a href="/zh" class="lang-btn {% if lang == 'zh' %}active{% endif %}">中文</a>
+                <a href="/ua" class="lang-btn {% if lang == 'ua' %}active{% endif %}">UA</a>
+            </div>
+            <a href="#" class="btn-primary">{{ t.btn_buy }}</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="glitch" data-text="AEON">AEON</div>
+            <p class="tagline">{{ t.hero_tagline }}</p>
+            <p class="subtitle">{{ t.hero_subtitle }}</p>
+            <div class="hero-buttons">
+                <a href="#" class="btn-primary">{{ t.btn_buy }}</a>
+                <a href="#about" class="btn-secondary">{{ t.btn_learn }}</a>
+            </div>
+        </div>
+        <div class="hero-glow"></div>
+        <a href="#about" class="scroll-indicator">
+            <svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="grad-scroll" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#8b5cf6"/>
+                        <stop offset="100%" style="stop-color:#06b6d4"/>
+                    </linearGradient>
+                </defs>
+                <path d="M 10 15 L 20 25 L 30 15" fill="none" stroke="url(#grad-scroll)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </a>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <h2 class="section-title">{{ t.about_title }} <span class="neon-text">AEON</span>?</h2>
+        <div class="about-grid">
+            <div class="about-card">
+                <div class="card-icon">🔒</div>
+                <h3>{{ t.about_privacy_title }}</h3>
+                <p>{{ t.about_privacy_desc }}</p>
+            </div>
+            <div class="about-card">
+                <div class="card-icon">⚡</div>
+                <h3>{{ t.about_fast_title }}</h3>
+                <p>{{ t.about_fast_desc }}</p>
+            </div>
+            <div class="about-card">
+                <div class="card-icon">🌐</div>
+                <h3>{{ t.about_eco_title }}</h3>
+                <p>{{ t.about_eco_desc }}</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tokenomics Section -->
+    <section id="tokenomics" class="tokenomics">
+        <h2 class="section-title">{{ t.token_title }}</h2>
+        <div class="token-info">
+            <div class="total-supply">
+                <span class="supply-number">888,888,888</span>
+                <span class="supply-label">$AEON {{ t.token_supply }}</span>
+            </div>
+        </div>
+        <div class="tokenomics-grid">
+            <div class="token-card">
+                <div class="token-percent">30%</div>
+                <div class="token-label">{{ t.token_public }}</div>
+                <div class="token-amount">266,666,664 AEON</div>
+            </div>
+            <div class="token-card">
+                <div class="token-percent">20%</div>
+                <div class="token-label">{{ t.token_marketing }}</div>
+                <div class="token-amount">177,777,776 AEON</div>
+            </div>
+            <div class="token-card">
+                <div class="token-percent">20%</div>
+                <div class="token-label">{{ t.token_liquidity }}</div>
+                <div class="token-amount">177,777,776 AEON</div>
+            </div>
+            <div class="token-card">
+                <div class="token-percent">8%</div>
+                <div class="token-label">{{ t.token_team }}</div>
+                <div class="token-amount">71,111,110 AEON</div>
+            </div>
+            <div class="token-card">
+                <div class="token-percent">12%</div>
+                <div class="token-label">{{ t.token_staking }}</div>
+                <div class="token-amount">106,666,666 AEON</div>
+            </div>
+            <div class="token-card">
+                <div class="token-percent">5%</div>
+                <div class="token-label">{{ t.token_reserve }}</div>
+                <div class="token-amount">44,444,444 AEON</div>
+            </div>
+            <div class="token-card">
+                <div class="token-percent">5%</div>
+                <div class="token-label">{{ t.token_partners }}</div>
+                <div class="token-amount">44,444,444 AEON</div>
+            </div>
+        </div>
+        <div class="tokenomics-note">
+            <p>* {{ t.token_note }}</p>
+        </div>
+    </section>
+
+    <!-- Roadmap Section -->
+    <section id="roadmap" class="roadmap">
+        <h2 class="section-title">{{ t.roadmap_title }}</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>Q1 2025 — FOUNDATION</h3>
+                    <p>{{ t.road_q1_25 }}</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>Q2 2025 — LAUNCH</h3>
+                    <p>{{ t.road_q2_25 }}</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>Q3 2025 — GROWTH</h3>
+                    <p>{{ t.road_q3_25 }}</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>Q4 2025 — PRODUCTS</h3>
+                    <p>{{ t.road_q4_25 }}</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>Q1 2026 — EXPANSION</h3>
+                    <p>{{ t.road_q1_26 }}</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>Q2 2026 — DEFI</h3>
+                    <p>{{ t.road_q2_26 }}</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>Q3 2026 — GOVERNANCE</h3>
+                    <p>{{ t.road_q3_26 }}</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>Q4 2026 — ECOSYSTEM</h3>
+                    <p>{{ t.road_q4_26 }}</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Section -->
+    <section id="community" class="community">
+        <h2 class="section-title">{{ t.community_title }} <span class="neon-text">{{ t.community_highlight }}</span></h2>
+        <p class="community-text">{{ t.community_text }}</p>
+        <div class="social-links">
+            <a href="https://x.com/AeonCryptoOff" target="_blank" class="social-btn">
+                <span>Twitter</span>
+            </a>
+            <a href="https://t.me/Aeoncryptotg" target="_blank" class="social-btn">
+                <span>Telegram</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <img src="{{ url_for('static', filename='images/favicon.png') }}" alt="AEON" class="footer-logo-icon">
+                AEON
+            </div>
+            <p>© 2025 AEON. {{ t.footer_slogan }}</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

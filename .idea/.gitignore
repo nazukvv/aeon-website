@@ -1,0 +1,11 @@
+/shelf/
+/workspace.xml
+/httpRequests/
+/dataSources/
+/dataSources.local.xml
+.venv/
+__pycache__/
+*.env
+*.json
+!metadata.json
+!package.json
