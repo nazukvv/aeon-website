@@ -15,32 +15,38 @@
         <div class="logo">AEON</div>
 
         <!-- Hamburger Menu Button -->
-        <button class="hamburger">
-            <span class="bar"></span>
-            <span class="bar"></span>
-            <span class="bar"></span>
+        <button class="hamburger" id="hamburgerBtn">
+            <span></span>
+            <span></span>
+            <span></span>
         </button>
 
-        <!-- Mobile Nav -->
-        <div class="mobile-nav">
-            <ul class="mobile-nav-links">
-                <li><a href="#about">{{ t.nav_about }}</a></li>
-                <li><a href="#tokenomics">{{ t.nav_tokenomics }}</a></li>
-                <li><a href="#roadmap">{{ t.nav_roadmap }}</a></li>
-                <li><a href="#community">{{ t.nav_community }}</a></li>
-                <li><a href="/docs/litepaper.md" target="_blank">{{ t.nav_docs }}</a></li>
-            </ul>
-            <div class="mobile-nav-right">
-                <!-- Language Switcher -->
-                <div class="lang-switcher">
-                    <a href="/en" class="lang-btn {% if lang == 'en' %}active{% endif %}">EN</a>
-                    <a href="/ru" class="lang-btn {% if lang == 'ru' %}active{% endif %}">RU</a>
-                    <a href="/zh" class="lang-btn {% if lang == 'zh' %}active{% endif %}">中文</a>
-                    <a href="/ua" class="lang-btn {% if lang == 'ua' %}active{% endif %}">UA</a>
+        <!-- Mobile Menu Sidebar -->
+        <div class="mobile-menu" id="mobileMenu">
+            <div class="mobile-menu-header">
+                <span class="mobile-menu-title">AEON</span>
+                <button class="mobile-menu-close" id="closeBtn">×</button>
+            </div>
+            <nav class="mobile-menu-nav">
+                <a href="#about" class="mobile-menu-link">{{ t.nav_about }}</a>
+                <a href="#tokenomics" class="mobile-menu-link">{{ t.nav_tokenomics }}</a>
+                <a href="#roadmap" class="mobile-menu-link">{{ t.nav_roadmap }}</a>
+                <a href="#community" class="mobile-menu-link">{{ t.nav_community }}</a>
+                <a href="/docs/litepaper.md" target="_blank" class="mobile-menu-link">{{ t.nav_docs }}</a>
+            </nav>
+            <div class="mobile-menu-footer">
+                <div class="mobile-menu-langs">
+                    <a href="/en" class="mobile-menu-lang {% if lang == 'en' %}active{% endif %}">EN</a>
+                    <a href="/ru" class="mobile-menu-lang {% if lang == 'ru' %}active{% endif %}">RU</a>
+                    <a href="/ua" class="mobile-menu-lang {% if lang == 'ua' %}active{% endif %}">UA</a>
+                    <a href="/zh" class="mobile-menu-lang {% if lang == 'zh' %}active{% endif %}">中文</a>
                 </div>
-                <a href="#" class="btn-primary">{{ t.btn_buy }}</a>
+                <a href="#" class="btn-primary mobile-menu-btn-buy">{{ t.btn_buy }}</a>
             </div>
         </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div class="mobile-menu-overlay" id="mobileOverlay"></div>
         
         <ul class="nav-links">
             <li><a href="#about">{{ t.nav_about }}</a></li>
