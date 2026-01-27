@@ -1,12 +1,14 @@
 from flask import Flask, render_template, request, send_from_directory
 import os
-from dotenv import load_dotenv
+'''from dotenv import load_dotenv
 
 load_dotenv()
-
+'''
 app = Flask(__name__)
 
-# Define the absolute path to the docs directory
+app.config['SECRET_KEY'] = os.getenv('FLASK_SECRET_KEY')
+TOKEN_ADDRESS = os.getenv('TOKEN_ADDRESS')
+
 DOCS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'docs')
 
 
