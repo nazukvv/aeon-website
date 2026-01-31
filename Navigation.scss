@@ -1,0 +1,380 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes menuItemSlideIn {
+  from {
+    transform: translateX(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba($dark-bg, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid $border-color;
+}
+
+.container-nav {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: $spacing-md $spacing-lg;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: $spacing-lg;
+
+  @include media-md {
+    padding: $spacing-sm $spacing-md;
+    gap: $spacing-sm;
+  }
+
+  @include media-sm {
+    padding: $spacing-sm;
+    gap: 0.5rem;
+  }
+}
+
+.logo {
+  font-family: $font-primary;
+  font-size: 1.8rem;
+  font-weight: 900;
+  @include gradient-text();
+
+  @include media-sm {
+    font-size: 1.4rem;
+  }
+}
+
+.desktop-menu {
+  display: flex;
+  gap: 2.5rem;
+  align-items: center;
+  flex: 1;
+
+  @include media-md {
+    display: none;
+  }
+
+  a {
+    color: $text-light;
+    font-weight: 500;
+    transition: color $transition-base;
+    text-decoration: none;
+    font-size: 0.95rem;
+
+    @include media-lg {
+      font-size: 0.9rem;
+      gap: 1.5rem;
+    }
+
+    &:hover {
+      color: $secondary-color;
+    }
+  }
+}
+
+.lang-selector {
+  display: flex;
+  gap: $spacing-xs;
+  align-items: center;
+
+  @include media-md {
+    gap: 0.25rem;
+  }
+
+  @include media-sm {
+    display: none;
+  }
+}
+
+.lang-btn {
+  background: transparent;
+  color: $text-light;
+  border: 1px solid transparent;
+  padding: $spacing-xs 0.75rem;
+  border-radius: $radius-sm;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all $transition-base;
+
+  @include media-md {
+    padding: 0.3rem 0.5rem;
+    font-size: 0.75rem;
+  }
+
+  &:hover {
+    color: $secondary-color;
+  }
+
+  &.active {
+    color: $secondary-color;
+    border: 1px solid $secondary-color;
+  }
+}
+
+.btn-buy {
+  white-space: nowrap;
+
+  @include media-sm {
+    display: none;
+  }
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: transparent;
+  padding: 8px;
+  cursor: pointer;
+  border: none;
+  transition: all 0.3s ease;
+
+  @include media-md {
+    display: flex;
+  }
+
+  span {
+    width: 25px;
+    height: 3px;
+    background: $primary-color;
+    border-radius: 2px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  &:hover span {
+    background: $secondary-color;
+  }
+
+  &.active {
+    span:nth-child(1) {
+      transform: rotate(45deg) translate(10px, 10px);
+    }
+
+    span:nth-child(2) {
+      opacity: 0;
+    }
+
+    span:nth-child(3) {
+      transform: rotate(-45deg) translate(7px, -7px);
+    }
+  }
+}
+
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 80%;
+  max-width: 350px;
+  height: 100vh;
+  background: linear-gradient(135deg, rgba($dark-bg, 0.98) 0%, rgba($dark-bg, 0.95) 100%);
+  backdrop-filter: blur(20px);
+  padding: $spacing-md;
+  display: flex;
+  flex-direction: column;
+  z-index: 999;
+  border-left: 2px solid $primary-color;
+  overflow-y: auto;
+  animation: slideInRight 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: -8px 0 32px rgba($primary-color, 0.15);
+
+  @include media-sm {
+    width: 100%;
+    max-width: 100%;
+    padding: $spacing-sm;
+  }
+}
+
+.mobile-menu::-webkit-scrollbar {
+  width: 6px;
+}
+
+.mobile-menu::-webkit-scrollbar-track {
+  background: rgba($primary-color, 0.05);
+}
+
+.mobile-menu::-webkit-scrollbar-thumb {
+  background: $primary-color;
+  border-radius: 3px;
+
+  &:hover {
+    background: $secondary-color;
+  }
+}
+
+.mobile-menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba($black, 0.4);
+  z-index: 998;
+  display: block;
+  animation: fadeIn 0.3s ease;
+  backdrop-filter: blur(4px);
+}
+
+.mobile-menu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-lg;
+  padding-bottom: $spacing-md;
+  border-bottom: 2px solid rgba($primary-color, 0.3);
+  animation: menuItemSlideIn 0.5s ease 0.1s both;
+}
+
+.mobile-menu-title {
+  font-family: $font-primary;
+  font-size: 1.5rem;
+  font-weight: 900;
+  @include gradient-text();
+}
+
+.mobile-menu-close {
+  background: transparent;
+  color: $text-light;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  padding: 4px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+
+  &:hover {
+    color: $secondary-color;
+    background: rgba($primary-color, 0.1);
+    transform: rotate(90deg);
+  }
+}
+
+.mobile-menu-nav {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+  flex: 1;
+
+  a {
+    color: $text-light;
+    text-decoration: none;
+    font-weight: 500;
+    padding: $spacing-sm $spacing-md;
+    border-radius: $radius-md;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    animation: menuItemSlideIn 0.5s ease forwards;
+
+    &:nth-child(1) { animation-delay: 0.15s; }
+    &:nth-child(2) { animation-delay: 0.2s; }
+    &:nth-child(3) { animation-delay: 0.25s; }
+    &:nth-child(4) { animation-delay: 0.3s; }
+    &:nth-child(5) { animation-delay: 0.35s; }
+
+    &:hover {
+      color: $secondary-color;
+      background: rgba($primary-color, 0.1);
+      padding-left: calc($spacing-md + 8px);
+    }
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 3px;
+      height: 0;
+      background: $secondary-color;
+      border-radius: 2px;
+      transition: height 0.3s ease;
+    }
+
+    &:hover::before {
+      height: 100%;
+    }
+  }
+}
+
+.mobile-menu-footer {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+  border-top: 2px solid rgba($primary-color, 0.3);
+  padding-top: $spacing-md;
+  animation: menuItemSlideIn 0.5s ease 0.4s both;
+}
+
+.mobile-menu-langs {
+  display: flex;
+  gap: $spacing-xs;
+  flex-wrap: wrap;
+}
+
+.mobile-lang-btn {
+  background: rgba($primary-color, 0.1);
+  color: $text-light;
+  border: 1px solid rgba($primary-color, 0.3);
+  padding: $spacing-xs $spacing-sm;
+  border-radius: $radius-sm;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: rgba($primary-color, 0.2);
+    border-color: $primary-color;
+  }
+
+  &.active {
+    background: $primary-color;
+    color: $dark-bg;
+    border-color: $primary-color;
+    box-shadow: 0 4px 12px rgba($primary-color, 0.4);
+  }
+}
+
+.btn-mobile-buy {
+  width: 100%;
+  padding: $spacing-sm $spacing-md;
+  font-weight: 600;
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba($primary-color, 0.3);
+  }
+}

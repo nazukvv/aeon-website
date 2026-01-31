@@ -1,0 +1,90 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+html, body, .app {
+  overflow-x: hidden;
+}
+
+.app {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: linear-gradient(135deg, $dark-bg 0%, $card-bg 50%, $dark-bg 100%);
+}
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 20% 50%, rgba($primary-color, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba($secondary-color, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 $spacing-lg;
+
+  @include media-md {
+    padding: 0 $spacing-md;
+  }
+
+  @include media-sm {
+    padding: 0 $spacing-sm;
+  }
+}
+
+.section-title {
+  @include section-title();
+
+  @include media-lg {
+    font-size: 2.5rem;
+  }
+
+  @include media-md {
+    font-size: 2rem;
+  }
+
+  @include media-sm {
+    font-size: 1.5rem;
+  }
+}
+
+.btn-primary {
+  background: $gradient-primary;
+  color: $white;
+  padding: $spacing-sm $spacing-lg;
+  border-radius: $radius-md;
+  font-weight: 600;
+  transition: all $transition-base;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba($primary-color, 0.3);
+  }
+}
+
+.btn-secondary {
+  background: transparent;
+  color: $secondary-color;
+  padding: $spacing-sm $spacing-lg;
+  border: 2px solid $secondary-color;
+  border-radius: $radius-md;
+  font-weight: 600;
+  transition: all $transition-base;
+  cursor: pointer;
+  font-size: 1rem;
+
+  &:hover {
+    background: $secondary-color;
+    color: $dark-bg;
+  }
+}

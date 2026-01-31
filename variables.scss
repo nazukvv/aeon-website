@@ -1,0 +1,40 @@
+// Colors
+$primary-color: #7c3aed;
+$secondary-color: #06b6d4;
+$dark-bg: #0a0e27;
+$card-bg: #1a1f3a;
+$border-color: rgba(124, 58, 237, 0.2);
+$text-light: #a8adc7;
+$white: #ffffff;
+$black: #000000;
+
+// Gradients
+$gradient-primary: linear-gradient(135deg, $primary-color 0%, $secondary-color 100%);
+$gradient-glow: radial-gradient(circle, rgba($primary-color, 0.5) 0%, transparent 70%);
+
+// Fonts
+$font-primary: 'Orbitron', sans-serif;
+$font-secondary: sans-serif;
+
+// Breakpoints
+$breakpoint-lg: 1024px;
+$breakpoint-md: 768px;
+$breakpoint-sm: 480px;
+
+// Spacing
+$spacing-xs: 0.5rem;
+$spacing-sm: 1rem;
+$spacing-md: 1.5rem;
+$spacing-lg: 2rem;
+$spacing-xl: 3rem;
+$spacing-2xl: 4rem;
+$spacing-3xl: 6rem;
+
+// Transitions
+$transition-base: 0.3s ease;
+
+// Border radius
+$radius-sm: 4px;
+$radius-md: 8px;
+$radius-lg: 12px;
+$radius-full: 50%;

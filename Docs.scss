@@ -1,0 +1,241 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.docs-section {
+  padding: 6rem $spacing-lg;
+  background: $dark-bg;
+
+  @include media-md {
+    padding: 4rem $spacing-md;
+  }
+
+  @include media-sm {
+    padding: 3rem $spacing-sm;
+  }
+
+  h2 {
+    @include section-title();
+    margin-bottom: 3rem;
+    text-align: center;
+  }
+}
+
+.docs-tabs {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 3rem;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  @include media-sm {
+    margin-bottom: 2rem;
+  }
+}
+
+.tab-btn {
+  background: rgba($primary-color, 0.1);
+  color: $text-light;
+  border: 2px solid rgba($primary-color, 0.3);
+  padding: $spacing-sm $spacing-lg;
+  border-radius: $radius-md;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  @include media-sm {
+    padding: $spacing-xs $spacing-md;
+    font-size: 0.9rem;
+  }
+
+  &:hover {
+    border-color: $primary-color;
+    background: rgba($primary-color, 0.2);
+    transform: translateY(-2px);
+  }
+
+  &.active {
+    background: $primary-color;
+    color: $dark-bg;
+    border-color: $primary-color;
+    box-shadow: 0 8px 24px rgba($primary-color, 0.4);
+  }
+}
+
+.docs-content {
+  @include glass-effect();
+  border-radius: $radius-lg;
+  padding: 3rem;
+  animation: fadeIn 0.5s ease;
+
+  @include media-md {
+    padding: 2rem;
+  }
+
+  @include media-sm {
+    padding: $spacing-md;
+  }
+}
+
+.litepaper-container,
+.whitepaper-container {
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  color: $text-light;
+  font-size: 1.2rem;
+  animation: fadeIn 0.5s ease;
+}
+
+.download-btn-container {
+  margin-bottom: 2rem;
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+
+  @include media-sm {
+    margin-bottom: $spacing-md;
+  }
+
+  button {
+    padding: $spacing-sm $spacing-lg;
+    font-size: 0.95rem;
+
+    @include media-sm {
+      padding: $spacing-xs $spacing-md;
+      font-size: 0.85rem;
+    }
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba($primary-color, 0.3);
+    }
+  }
+}
+
+.markdown-content {
+  flex: 1;
+}
+
+.markdown-body {
+  color: $text-light;
+  line-height: 1.8;
+
+  h1 {
+    font-family: $font-primary;
+    font-size: 2.5rem;
+    font-weight: 900;
+    @include gradient-text();
+    margin: 2rem 0 1rem 0;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid rgba($primary-color, 0.3);
+
+    @include media-sm {
+      font-size: 1.8rem;
+    }
+  }
+
+  h2 {
+    font-family: $font-primary;
+    font-size: 2rem;
+    color: $secondary-color;
+    margin: 2rem 0 1rem 0;
+    font-weight: 700;
+
+    @include media-sm {
+      font-size: 1.5rem;
+    }
+  }
+
+  h3 {
+    font-family: $font-primary;
+    font-size: 1.5rem;
+    color: $primary-color;
+    margin: 1.5rem 0 0.8rem 0;
+    font-weight: 600;
+
+    @include media-sm {
+      font-size: 1.2rem;
+    }
+  }
+
+  p {
+    margin-bottom: 1rem;
+    color: $text-light;
+    font-size: 1rem;
+
+    @include media-sm {
+      font-size: 0.95rem;
+    }
+  }
+
+  ul,
+  ol {
+    margin: 1.5rem 0 1.5rem 2rem;
+
+    @include media-sm {
+      margin-left: 1.5rem;
+    }
+
+    li {
+      margin-bottom: 0.5rem;
+      color: $text-light;
+      line-height: 1.6;
+    }
+  }
+
+  strong {
+    color: $secondary-color;
+    font-weight: 700;
+  }
+
+  em {
+    color: $primary-color;
+    font-style: italic;
+  }
+
+  code {
+    background: rgba($primary-color, 0.1);
+    color: $secondary-color;
+    padding: 0.2rem 0.5rem;
+    border-radius: 3px;
+    font-family: 'Monaco', 'Courier New', monospace;
+    font-size: 0.9rem;
+  }
+
+  blockquote {
+    border-left: 4px solid $primary-color;
+    padding-left: $spacing-md;
+    margin: $spacing-md 0;
+    color: $text-light;
+    opacity: 0.8;
+  }
+}
+
+.coming-soon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  color: $text-light;
+  font-size: 1.2rem;
+  opacity: 0.6;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

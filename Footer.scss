@@ -1,0 +1,139 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.footer {
+  background: rgba($dark-bg, 0.9);
+  border-top: 1px solid $border-color;
+  padding: $spacing-2xl 0 $spacing-lg;
+  position: relative;
+  z-index: 1;
+  margin-top: $spacing-3xl;
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 $spacing-lg;
+  }
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $spacing-lg;
+  margin-bottom: $spacing-xl;
+}
+
+.footer-section {
+  h3 {
+    font-family: $font-primary;
+    font-size: 1.2rem;
+    @include gradient-text();
+    margin-bottom: $spacing-md;
+  }
+
+  h4 {
+    color: $secondary-color;
+    font-size: 1rem;
+    margin-bottom: $spacing-sm;
+  }
+
+  p {
+    color: $text-light;
+    line-height: 1.6;
+    font-size: 0.9rem;
+  }
+
+  ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+
+    li a {
+      color: $text-light;
+      text-decoration: none;
+      transition: color $transition-base;
+      font-size: 0.9rem;
+
+      &:hover {
+        color: $secondary-color;
+      }
+    }
+  }
+}
+
+.footer-bottom {
+  border-top: 1px solid $border-color;
+  padding-top: $spacing-lg;
+  text-align: center;
+  color: $text-light;
+  font-size: 0.9rem;
+}
+
+@include media-lg {
+  .footer-content {
+    grid-template-columns: repeat(2, 1fr);
+    gap: $spacing-md;
+  }
+}
+
+@include media-md {
+  .footer {
+    padding: $spacing-lg 0 $spacing-sm;
+    margin-top: $spacing-xl;
+  }
+
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: $spacing-lg;
+  }
+
+  .footer-section {
+    h3 {
+      font-size: 1rem;
+    }
+
+    h4 {
+      font-size: 0.9rem;
+    }
+
+    p {
+      font-size: 0.85rem;
+    }
+  }
+}
+
+@include media-sm {
+  .footer {
+    padding: $spacing-lg 0 $spacing-sm;
+    margin-top: $spacing-lg;
+  }
+
+  .footer .container {
+    padding: 0 $spacing-sm;
+  }
+
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: $spacing-md;
+  }
+
+  .footer-section {
+    h3 {
+      font-size: 0.9rem;
+    }
+
+    h4 {
+      font-size: 0.8rem;
+    }
+
+    p, ul li a {
+      font-size: 0.75rem;
+    }
+  }
+
+  .footer-bottom {
+    font-size: 0.8rem;
+    padding-top: $spacing-md;
+  }
+}
